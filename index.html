@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daila Alina · Invitación</title>
+<meta name="description" content="Estás invitado a celebrar con Daila Alina. Toca para abrir tu invitación.">
+<meta name="theme-color" content="#dcebf7">
+<!-- Vista previa en WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daila Alina · Invitación especial">
+<meta property="og:description" content="Toca para abrir tu invitación ✨">
+<meta property="og:url" content="https://lchoez73-droid.github.io/invitacion-daila-alina/">
+<meta property="og:image" content="https://lchoez73-droid.github.io/invitacion-daila-alina/daila-bautizo.jpg">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="1029">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="daila-bautizo.jpg">
+<style>
+:root{
+  --perla:#fffdf8; --marfil:#f8f2e4; --celeste:#dcebf7; --celeste2:#b9d4ec; --azul:#6f8fb3;
+  --oro:#c9a14f; --oro2:#f1d796; --oro3:#a17c2e; --oro-osc:#8a6724;
+  --tinta:#3d4a63; --tinta2:#6b7690;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --script:"Pinyon Script","Brush Script MT",cursive;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --vh:100vh;
+}
+@supports (height:100dvh){:root{--vh:100dvh}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--marfil);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+body{font-family:var(--serif);overflow:hidden}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+
+/* ---------- Cielo de bautizo ---------- */
+.cielo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(110% 60% at 50% -8%, rgba(255,255,255,1), rgba(255,250,235,.6) 35%, transparent 65%),
+    radial-gradient(80% 50% at 50% 105%, rgba(241,215,150,.25), transparent 70%),
+    linear-gradient(180deg,#d6e7f6 0%,#eef4fa 30%,var(--perla) 62%,var(--marfil) 100%);}
+.rayos{position:fixed;left:50%;top:calc(-100vmax - 12vh);width:200vmax;height:200vmax;translate:-50% 0;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.55) 0deg 3deg, transparent 3deg 14deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%, #000 0 8%, transparent 40%);
+          mask:radial-gradient(circle at 50% 50%, #000 0 8%, transparent 40%);
+  animation:girar 90s linear infinite;opacity:.9}
+@keyframes girar{to{rotate:360deg}}
+.nube{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(34px);opacity:.85;
+  background:radial-gradient(circle,rgba(255,255,255,1),rgba(255,255,255,.4) 45%,transparent 70%)}
+.nube.a{width:80vw;height:32vw;left:-24vw;top:16vh;animation:deriva 38s ease-in-out infinite alternate}
+.nube.b{width:70vw;height:28vw;right:-28vw;top:60vh;animation:deriva 46s ease-in-out infinite alternate-reverse;opacity:.7}
+@keyframes deriva{to{transform:translateX(22vw)}}
+#chispas{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+
+/* ---------- Contenedor de secciones ---------- */
+main{position:relative;z-index:2;height:var(--vh);overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+section{position:relative;min-height:var(--vh);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(56px,env(safe-area-inset-top)) 28px max(64px,env(safe-area-inset-bottom));text-align:center}
+.marco{width:100%;max-width:440px;position:relative}
+
+/* ---------- Animaciones de entrada ---------- */
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s;transition-delay:calc(var(--d,0) * 140ms)}
+section.vista .rv{opacity:1;transform:none;filter:none}
+
+/* ---------- Tipografía ---------- */
+.kicker{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--oro3)}
+.script{font-family:var(--script);font-weight:400;line-height:1}
+.oro-txt{background:linear-gradient(100deg,var(--oro-osc) 0%,var(--oro) 22%,#e9c873 30%,var(--oro3) 42%,var(--oro-osc) 60%,var(--oro) 80%,var(--oro3) 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s linear infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+@keyframes brillo{to{background-position:-250% 0}}
+h2.titulo{font-family:var(--script);font-weight:400;font-size:clamp(52px,15vw,72px);line-height:1.15;margin:.1em 0 .1em;padding:0 .1em}
+p.lead{font-style:italic;font-weight:400;font-size:19px;line-height:1.5;color:var(--tinta2)}
+.adorno{display:block;width:190px;height:26px;margin:14px auto}
+.paloma{display:block;width:64px;height:48px;margin:0 auto 10px;animation:vuelo 4s ease-in-out infinite alternate}
+@keyframes vuelo{to{transform:translateY(-6px)}}
+
+/* ---------- 1 · Portada ---------- */
+#portada{padding:max(30px,env(safe-area-inset-top)) 0 0;justify-content:center}
+.foto{position:relative;width:min(112vw,600px);aspect-ratio:384/343;margin-bottom:-6%}
+.foto img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;
+  -webkit-mask:radial-gradient(ellipse 58% 60% at 50% 44%, #000 62%, rgba(0,0,0,.5) 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 98%);
+  -webkit-mask-composite:source-in;
+          mask:radial-gradient(ellipse 58% 60% at 50% 44%, #000 62%, rgba(0,0,0,.5) 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 98%);
+          mask-composite:intersect;
+  transform-origin:50% 35%;animation:kenburns 20s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+/* luz celestial que respira sobre la foto */
+.foto::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(40% 35% at 50% 22%, rgba(255,250,230,.9), transparent 70%),
+    conic-gradient(from 160deg at 50% -10%, transparent 0deg, rgba(255,255,255,.55) 8deg, transparent 16deg, rgba(255,255,255,.4) 26deg, transparent 34deg, rgba(255,255,255,.5) 44deg, transparent 52deg);
+  -webkit-mask:radial-gradient(ellipse 54% 52% at 50% 42%, #000 40%, transparent 100%);
+          mask:radial-gradient(ellipse 54% 52% at 50% 42%, #000 40%, transparent 100%);
+  animation:respira 6s ease-in-out infinite alternate}
+@keyframes respira{from{opacity:.6}to{opacity:1}}
+.halo{position:absolute;left:50%;top:44%;width:95%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:0;
+  background:radial-gradient(circle, rgba(255,255,255,1), rgba(241,215,150,.35) 45%, transparent 68%);filter:blur(14px);animation:respira 5s ease-in-out infinite alternate}
+.portada-txt{position:relative;z-index:3;padding:0 24px max(70px,calc(env(safe-area-inset-bottom) + 60px))}
+.portada-txt .nombre{font-size:clamp(70px,22vw,104px);margin:6px 0 2px;padding:0 .1em;line-height:1.1}
+.portada-txt .fecha-corta{font-family:var(--sans);font-weight:400;letter-spacing:.32em;font-size:12px;text-transform:uppercase;color:var(--tinta)}
+.desliza{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--sans);font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--oro3);background:none;border:0;cursor:pointer}
+.desliza svg{animation:flecha 2s ease-in-out infinite}
+@keyframes flecha{50%{transform:translateY(6px);opacity:.5}}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta{position:relative;margin-top:22px;padding:30px 22px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
+  border:1px solid rgba(201,161,79,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 22px 60px rgba(111,143,179,.22), inset 0 1px 0 #fff}
+.tarjeta::before{content:"";position:absolute;inset:6px;border-radius:20px;border:1px solid rgba(201,161,79,.22);pointer-events:none}
+.rol{font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--oro3);margin-bottom:10px}
+.persona{font-size:clamp(19px,5.6vw,24px);font-weight:500;line-height:1.25;color:var(--tinta);text-wrap:balance}
+.y{font-family:var(--script);font-size:30px;color:var(--oro);line-height:1;margin:2px 0}
+.sep{width:56px;height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+
+/* ---------- Ceremonia / Recepción ---------- */
+.icono{width:74px;height:74px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 12px rgba(255,255,255,1))}
+.lugar{font-size:clamp(23px,6.6vw,28px);text-wrap:balance;font-weight:600;line-height:1.2;color:var(--tinta)}
+.dir{font-size:17px;font-style:italic;font-weight:400;color:var(--tinta2);margin-top:6px;line-height:1.45}
+.datos{display:flex;justify-content:center;margin:22px 0 4px}
+.dato{flex:1;padding:4px 8px}
+.dato + .dato{border-left:1px solid rgba(201,161,79,.4)}
+.dato small{display:block;font-family:var(--sans);font-weight:500;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--oro3);margin-bottom:6px}
+.dato b{font-weight:500;font-size:21px;line-height:1.2;color:var(--tinta)}
+.botones{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 22px;border-radius:999px;
+  font-family:var(--sans);font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:0;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.oro{color:#fff;text-shadow:0 1px 2px rgba(110,80,20,.45);background:linear-gradient(135deg,#e6c77c,#c9a14f 45%,#a8812f);box-shadow:0 10px 26px rgba(168,129,47,.35)}
+.btn.oro::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:destello 3.6s ease-in-out infinite}
+@keyframes destello{0%,55%{left:-60%}85%,100%{left:130%}}
+.btn.linea{color:var(--oro-osc);background:rgba(255,255,255,.7);border:1px solid rgba(201,161,79,.6)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* cuenta regresiva */
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+.cuenta div{padding:12px 0 10px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(201,161,79,.35);box-shadow:0 8px 20px rgba(111,143,179,.15)}
+.cuenta b{display:block;font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--tinta)}
+.cuenta span{font-family:var(--sans);font-weight:500;font-size:8.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro3)}
+
+.cierre{margin-top:34px}
+.cierre .script{font-size:44px;padding:0 .1em;line-height:1.2}
+.cierre p:not(.script){font-family:var(--sans);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--tinta2);margin-top:8px}
+
+/* ---------- Navegación ---------- */
+nav.puntos{position:fixed;right:max(12px,env(safe-area-inset-right));top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .8s}
+body.abierta nav.puntos{opacity:1}
+nav.puntos button{width:10px;height:10px;border-radius:50%;border:1px solid var(--oro);background:rgba(255,255,255,.6);cursor:pointer;position:relative;transition:all .4s}
+nav.puntos button.on{background:var(--oro);box-shadow:0 0 10px rgba(201,161,79,.7);height:26px;border-radius:6px}
+nav.puntos button::before{content:"";position:absolute;inset:-10px}
+.musica{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));z-index:20;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(201,161,79,.6);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);color:var(--oro3);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .8s}
+body.abierta .musica{opacity:1}
+.musica .ecual{display:flex;gap:2px;align-items:flex-end;height:14px}
+.musica .ecual i{width:3px;background:var(--oro3);border-radius:2px;animation:ecual 1s ease-in-out infinite}
+.musica .ecual i:nth-child(2){animation-delay:.2s}.musica .ecual i:nth-child(3){animation-delay:.4s}
+@keyframes ecual{0%,100%{height:4px}50%{height:14px}}
+.musica.off .ecual i{animation:none;height:3px}
+
+/* ---------- Sobre de apertura ---------- */
+#sobre{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
+  background:radial-gradient(80% 55% at 50% 42%, #ffffff, #f3f7fb 45%, #dcebf7 100%);transition:opacity 1.4s ease, visibility 1.4s}
+#sobre.fuera{opacity:0;visibility:hidden}
+.sello{position:relative;width:180px;height:180px;margin:22px auto 28px;display:grid;place-items:center;cursor:pointer;border:0;background:none}
+.sello .anillo{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(201,161,79,.7);animation:pulso 2.6s ease-out infinite}
+.sello .anillo:nth-child(2){animation-delay:1.3s}
+@keyframes pulso{from{transform:scale(.82);opacity:1}to{transform:scale(1.35);opacity:0}}
+.sello .cera{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%, #fbecc2, #dcb766 40%, #a77b2c 85%);
+  box-shadow:0 0 0 6px rgba(201,161,79,.15), 0 14px 40px rgba(168,129,47,.35), inset 0 -6px 14px rgba(90,60,10,.4), inset 0 6px 12px rgba(255,255,255,.5)}
+.sello .cera::before{content:"";position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(90,60,10,.4)}
+.sello .cera span{font-family:var(--script);font-size:54px;color:#5b3e0c;text-shadow:0 1px 0 rgba(255,255,255,.5);translate:0 4px}
+#sobre.abriendo .cera{animation:romper .9s cubic-bezier(.5,-0.4,.6,1) forwards}
+@keyframes romper{30%{transform:scale(.9)}100%{transform:scale(2.6);opacity:0;filter:blur(8px)}}
+.flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle at 50% 45%, #fff, rgba(255,250,235,.85) 35%, transparent 75%);opacity:0}
+.flash.ya{animation:flash 1.5s ease-out}
+@keyframes flash{15%{opacity:1}100%{opacity:0}}
+.sobre-txt{font-style:italic;font-size:20px;font-weight:400;color:var(--tinta2);max-width:300px;line-height:1.45}
+.toca{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--oro3);animation:respira 1.6s ease-in-out infinite alternate}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important}
+  main{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="cielo"></div>
+<div class="rayos"></div>
+<div class="nube a"></div><div class="nube b"></div>
+<canvas id="chispas"></canvas>
+<div class="flash" id="flash"></div>
+
+<!-- ================= SOBRE DE APERTURA ================= -->
+<div id="sobre">
+  <svg class="paloma" viewBox="0 0 64 48" fill="none" stroke="#c9a14f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26c8-1 14 2 18 6 3-8 10-14 22-16-6 4-9 9-10 14 6-2 12-2 18 0-8 2-13 6-17 11-7 1-14-1-19-5-4 1-8 0-12-3z" fill="#fffdf8"/><path d="M46 16c2-3 6-4 9-2-1 2-3 3-5 3"/><circle cx="50" cy="15" r=".8" fill="#c9a14f"/><path d="M24 32c4-1 8 0 12 2"/></svg>
+  <p class="kicker">Una invitación especial</p>
+  <button class="sello" id="abrir" aria-label="Abrir invitación">
+    <i class="anillo"></i><i class="anillo"></i>
+    <span class="cera"><span>DA</span></span>
+  </button>
+  <p class="sobre-txt" id="sobreTxt">Con mucho amor, queremos compartir contigo este día tan especial</p>
+  <p class="toca" style="margin-top:26px">Toca el sello para abrir</p>
+</div>
+
+<button class="musica off" id="musica" aria-label="Música">
+  <span class="ecual"><i></i><i></i><i></i></span>
+</button>
+
+<nav class="puntos" id="puntos" aria-label="Secciones">
+  <button data-i="0" aria-label="Portada" class="on"></button>
+  <button data-i="1" aria-label="Familia"></button>
+  <button data-i="2" aria-label="Ceremonia"></button>
+  <button data-i="3" aria-label="Recepción"></button>
+</nav>
+
+<main id="main">
+
+  <!-- ================= 1 · PORTADA ================= -->
+  <section id="portada">
+    <div class="foto">
+      <div class="halo"></div>
+      <img src="daila-bautizo.jpg" alt="Daila Alina" fetchpriority="high">
+    </div>
+    <div class="portada-txt">
+      <p class="kicker rv" style="--d:1" data-c="evento"></p>
+      <h1 class="script nombre oro-txt rv" style="--d:2" data-c="nombre"></h1>
+      <svg class="adorno rv" style="--d:3" viewBox="0 0 190 26" fill="none" stroke="#c9a14f" stroke-width="1"><path d="M0 13h70M120 13h70"/><path d="M95 3l4 10-4 10-4-10z" fill="#c9a14f"/><circle cx="80" cy="13" r="2" fill="#c9a14f"/><circle cx="110" cy="13" r="2" fill="#c9a14f"/></svg>
+      <p class="fecha-corta rv" style="--d:4" data-c="fechaCorta"></p>
+    </div>
+    <button class="desliza" data-ir="1" aria-label="Siguiente sección">Desliza
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </section>
+
+  <!-- ================= 2 · FAMILIA ================= -->
+  <section id="familia">
+    <div class="marco">
+      <svg class="paloma rv" viewBox="0 0 64 48" fill="none" stroke="#c9a14f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26c8-1 14 2 18 6 3-8 10-14 22-16-6 4-9 9-10 14 6-2 12-2 18 0-8 2-13 6-17 11-7 1-14-1-19-5-4 1-8 0-12-3z" fill="#fffdf8"/><path d="M46 16c2-3 6-4 9-2-1 2-3 3-5 3"/><circle cx="50" cy="15" r=".8" fill="#c9a14f"/><path d="M24 32c4-1 8 0 12 2"/></svg>
+      <p class="kicker rv">Con la bendición de Dios</p>
+      <h2 class="titulo oro-txt rv" style="--d:1">Mi familia</h2>
+      <p class="lead rv" style="--d:2" data-c="fraseFamilia"></p>
+      <div class="tarjeta rv" style="--d:3">
+        <p class="rol">Mis padres</p>
+        <p class="persona" data-c="papa"></p>
+        <p class="y">&amp;</p>
+        <p class="persona" data-c="mama"></p>
+        <div class="sep"></div>
+        <p class="rol">Mis padrinos</p>
+        <p class="persona" data-c="padrino"></p>
+        <p class="y">&amp;</p>
+        <p class="persona" data-c="madrina"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 · CEREMONIA ================= -->
+  <section id="ceremonia">
+    <div class="marco">
+      <svg class="icono rv" viewBox="0 0 80 80" fill="none" stroke="#c9a14f" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M40 6v12M35 11h10"/><path d="M40 18l-14 14v12h28V32z"/><path d="M26 44H12v28h56V44H54"/>
+        <path d="M34 72V58a6 6 0 0112 0v14"/><circle cx="40" cy="34" r="3.5"/><path d="M19 52h5v7h-5zM56 52h5v7h-5z"/>
+      </svg>
+      <p class="kicker rv" style="--d:1">Ceremonia religiosa</p>
+      <h2 class="titulo oro-txt rv" style="--d:2" data-c="tituloCeremonia"></h2>
+      <div class="tarjeta rv" style="--d:3">
+        <p class="lugar" data-c="iglesia"></p>
+        <p class="dir" data-c="iglesiaDireccion"></p>
+        <div class="datos">
+          <div class="dato"><small>Fecha</small><b data-c="fechaLarga"></b></div>
+          <div class="dato"><small>Hora</small><b data-c="horaCeremonia"></b></div>
+        </div>
+        <div class="botones">
+          <a class="btn oro" id="mapIglesia" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Cómo llegar
+          </a>
+          <a class="btn linea" id="calendario" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Agendar fecha
+          </a>
+        </div>
+      </div>
+      <div class="cuenta rv" style="--d:4" id="cuenta">
+        <div><b id="cd-d">00</b><span>Días</span></div>
+        <div><b id="cd-h">00</b><span>Horas</span></div>
+        <div><b id="cd-m">00</b><span>Min</span></div>
+        <div><b id="cd-s">00</b><span>Seg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 · RECEPCIÓN ================= -->
+  <section id="recepcion">
+    <div class="marco">
+      <svg class="icono rv" viewBox="0 0 80 80" fill="none" stroke="#c9a14f" stroke-width="1.4" stroke-linecap="round">
+        <path d="M27 14h14l-2 18a5 5 0 01-10 0z"/><path d="M34 37v20M27 57h14"/>
+        <path d="M45 18h12l-1.5 15a4.5 4.5 0 01-9 0z"/><path d="M51 37.5v19.5M45 57h12"/>
+        <path d="M40 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z" fill="#c9a14f" stroke="none"/>
+        <path d="M14 66h52"/>
+      </svg>
+      <p class="kicker rv" style="--d:1">Después celebraremos</p>
+      <h2 class="titulo oro-txt rv" style="--d:2">Recepción</h2>
+      <div class="tarjeta rv" style="--d:3">
+        <p class="lugar" data-c="recepcion"></p>
+        <p class="dir" data-c="recepcionDireccion"></p>
+        <div class="datos">
+          <div class="dato"><small>Almuerzo</small><b data-c="horaAlmuerzo"></b></div>
+        </div>
+        <div class="botones">
+          <a class="btn oro" id="mapRecepcion" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Cómo llegar
+          </a>
+          <a class="btn linea" id="confirmar" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+            Confirmar asistencia
+          </a>
+        </div>
+      </div>
+      <div class="cierre rv" style="--d:4">
+        <p class="script oro-txt">¡Te esperamos!</p>
+        <p data-c="nombre"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================================
+   DATOS DE LA INVITACIÓN — edita solo este bloque
+   ===================================================================== */
+const DATOS = {
+  nombre:           "Daila Alina",
+  evento:           "Mi Bautizo",                 // ej.: "Mi Bautizo", "Mi Primera Comunión"
+  tituloCeremonia:  "Mi Bautizo",
+  fraseFamilia:     "Con amor y gratitud, junto a mis padres y padrinos, te invito a acompañarme en este día tan especial.",
+
+  papa:             "Carlos Abrahan Chinga Veloz",
+  mama:             "Martha Priscila Chóez Desiderio",
+  padrino:          "Frederick Figueroa Benitez",
+  madrina:          "Nayeli Chóez Desiderio",
+
+  iglesia:          "Iglesia Nuestra Señora de la Elevación",
+  iglesiaDireccion: "Cdla. La Chala, calle segunda · Guayaquil",
+  iglesiaMaps:      "https://www.google.com/maps/search/?api=1&query=Iglesia%20Nuestra%20Se%C3%B1ora%20de%20la%20Elevaci%C3%B3n%2C%20La%20Chala%2C%20Guayaquil",                            // opcional: pega aquí el link de Google Maps
+  fechaISO:         "2026-12-06T08:30:00-05:00",                            // ej.: "2027-01-17T10:00" (activa la cuenta regresiva)
+  fechaLarga:       "Domingo 6 de diciembre",                     // ej.: "Sábado 17 de enero"
+  fechaCorta:       "Domingo · 06 · 12 · 2026",          // ej.: "17 · 01 · 2027"
+  horaCeremonia:    "8:30 a. m.",
+
+  recepcion:        "Guerrero Valenzuela 2106",
+  recepcionDireccion:"y Nicolás Augusto González · Guayaquil",
+  recepcionMaps:    "https://www.google.com/maps/search/?api=1&query=-2.2111005%2C-79.9065094",
+  horaAlmuerzo:     "11:30 a. m.",
+
+  whatsapp:         "593993984184"                             // opcional, para confirmar asistencia: ej. "593991234567"
+};
+/* ===================================================================== */
+
+/* Rellenar textos */
+document.querySelectorAll("[data-c]").forEach(el => { el.textContent = DATOS[el.dataset.c] || ""; });
+const mapa = (link, dir, lugar) => link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((lugar + ", " + dir).replace(/\[[^\]]*\]/g,"").replace(/^[,\s]+|[,\s]+$/g,"") || "Guayaquil");
+document.getElementById("mapIglesia").href   = mapa(DATOS.iglesiaMaps, DATOS.iglesiaDireccion, DATOS.iglesia);
+document.getElementById("mapRecepcion").href = mapa(DATOS.recepcionMaps, DATOS.recepcionDireccion, DATOS.recepcion);
+
+const fecha = DATOS.fechaISO ? new Date(DATOS.fechaISO) : null;
+const cal = document.getElementById("calendario");
+if (fecha && !isNaN(fecha)) {
+  const f = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const fin = new Date(fecha.getTime() + 2*3600e3);
+  cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(DATOS.tituloCeremonia.replace(/^Mi /,"") + " de " + DATOS.nombre) +
+    "&dates=" + f(fecha) + "/" + f(fin) + "&location=" + encodeURIComponent(DATOS.iglesia + ", " + DATOS.iglesiaDireccion);
+  const pad = n => String(n).padStart(2,"0");
+  const tick = () => {
+    let s = Math.max(0, Math.floor((fecha - Date.now())/1000));
+    document.getElementById("cd-d").textContent = pad(Math.floor(s/86400));
+    document.getElementById("cd-h").textContent = pad(Math.floor(s%86400/3600));
+    document.getElementById("cd-m").textContent = pad(Math.floor(s%3600/60));
+    document.getElementById("cd-s").textContent = pad(s%60);
+  };
+  tick(); setInterval(tick, 1000);
+} else {
+  cal.hidden = true;
+  document.getElementById("cuenta").hidden = true;
+}
+if (DATOS.whatsapp) {
+  const c = document.getElementById("confirmar");
+  c.hidden = false;
+  c.href = "https://wa.me/" + DATOS.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent("¡Hola! Confirmo mi asistencia al " + DATOS.tituloCeremonia.toLowerCase().replace(/^mi /,"") + " de " + DATOS.nombre + " ✨");
+}
+
+/* Secciones: aparición, puntos de navegación */
+const main = document.getElementById("main");
+const secciones = [...document.querySelectorAll("section")];
+const puntos = [...document.querySelectorAll("#puntos button")];
+const ir = i => secciones[i] && secciones[i].scrollIntoView({behavior:"smooth"});
+puntos.forEach(b => b.onclick = () => ir(+b.dataset.i));
+document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => ir(+b.dataset.ir));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && document.body.classList.contains("abierta")) {
+    e.target.classList.add("vista");
+    const i = secciones.indexOf(e.target);
+    puntos.forEach((p,j) => p.classList.toggle("on", i===j));
+  }
+}), {root:main, threshold:.45});
+secciones.forEach(s => io.observe(s));
+
+/* ===== Destellos (canvas) ===== */
+const cv = document.getElementById("chispas"), ctx = cv.getContext("2d");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, dpr, parts = [];
+function size(){ dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+size(); addEventListener("resize", size);
+const colores = ["212,172,90","232,200,120","255,255,255","160,195,228"];
+function nueva(x, y, burst){
+  const a = Math.random()*Math.PI*2, v = burst ? 1.5+Math.random()*3.5 : 0;
+  return { x: x ?? Math.random()*W, y: y ?? Math.random()*H, vx: burst ? Math.cos(a)*v : (Math.random()-.5)*.15,
+    vy: burst ? Math.sin(a)*v : -(.08+Math.random()*.3), r: burst ? 1+Math.random()*2.2 : .5+Math.random()*1.8,
+    t: Math.random()*6, vt: .02+Math.random()*.04, c: colores[Math.random()*colores.length|0],
+    estrella: burst ? Math.random()<.3 : Math.random()<.12, vida: burst ? 1 : Infinity, burst };
+}
+const N = quieto ? 0 : (W < 600 ? 55 : 90);
+for (let i=0;i<N;i++) parts.push(nueva());
+function rafaga(x, y, n){ if (quieto) return; for (let i=0;i<n;i++) parts.push(nueva(x, y, true)); }
+function dibuja(p, alpha){
+  ctx.globalAlpha = alpha;
+  if (p.estrella){
+    const s = p.r*(p.burst ? 2.4 : 3.6);
+    const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,s);
+    g.addColorStop(0,`rgba(${p.c},1)`); g.addColorStop(1,`rgba(${p.c},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y-s*1.6); ctx.quadraticCurveTo(p.x, p.y, p.x+s*1.6, p.y);
+    ctx.quadraticCurveTo(p.x, p.y, p.x, p.y+s*1.6); ctx.quadraticCurveTo(p.x, p.y, p.x-s*1.6, p.y);
+    ctx.quadraticCurveTo(p.x, p.y, p.x, p.y-s*1.6); ctx.fill();
+  } else {
+    ctx.fillStyle = `rgba(${p.c},1)`; ctx.shadowBlur = 8; ctx.shadowColor = `rgba(${p.c},.9)`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+  }
+}
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  for (let i=parts.length-1;i>=0;i--){
+    const p = parts[i];
+    p.x += p.vx; p.y += p.vy; p.t += p.vt;
+    if (p.burst){ p.vx *= .96; p.vy = p.vy*.96 + .02; p.vida -= .012; if (p.vida<=0){ parts.splice(i,1); continue; } dibuja(p, p.vida); }
+    else {
+      if (p.y < -10){ p.y = H+10; p.x = Math.random()*W; }
+      dibuja(p, .25 + .75*Math.abs(Math.sin(p.t)));
+    }
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+if (!quieto) loop();
+addEventListener("pointerdown", e => rafaga(e.clientX, e.clientY, 16), {passive:true});
+
+/* ===== Música: cajita musical sintetizada (melodía original) ===== */
+let ac, master, sonando = false, timer;
+const melodia = [ // [semitono desde La4, duración en tiempos]
+  [3,1],[7,1],[10,1],[15,2],[14,1],[10,1],[12,2],[7,2],
+  [8,1],[12,1],[15,1],[17,2],[15,1],[12,1],[14,3],[-99,1],
+  [3,1],[7,1],[10,1],[15,2],[19,1],[17,1],[15,2],[12,2],
+  [10,1],[14,1],[12,1],[10,1],[7,2],[3,1],[10,3],[-99,1]];
+const bajos = [3,-1,0,-4, 3,-1,-2,-2];
+function nota(st, t, dur, vol){
+  const f = 440*Math.pow(2, st/12);
+  [1, 2.01, 3.98].forEach((m,k) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f*m;
+    const v = vol*[1,.28,.08][k];
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+dur*2.2);
+    o.connect(g).connect(master); o.start(t); o.stop(t+dur*2.4);
+  });
+}
+function programa(){
+  const beat = .34; let t = ac.currentTime + .1, total = 0;
+  melodia.forEach(([st,d]) => { if (st>-99) nota(st, t+total*beat, d*beat, .16); total += d; });
+  for (let i=0;i<8;i++) nota(bajos[i]-24, t+i*4*beat, 4*beat, .1);
+  timer = setTimeout(() => sonando && programa(), total*beat*1000 - 150);
+}
+function musicaOn(){
+  try{
+    if (!ac){
+      ac = new (window.AudioContext||window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = .55;
+      const d = ac.createDelay(), fb = ac.createGain(), lp = ac.createBiquadFilter();
+      d.delayTime.value = .27; fb.gain.value = .32; lp.type = "lowpass"; lp.frequency.value = 2600;
+      master.connect(ac.destination); master.connect(d); d.connect(lp).connect(fb).connect(d); lp.connect(ac.destination);
+    }
+    ac.resume(); sonando = true; programa();
+    document.getElementById("musica").classList.remove("off");
+  }catch(e){}
+}
+function musicaOff(){ sonando = false; clearTimeout(timer); if (ac) ac.suspend(); document.getElementById("musica").classList.add("off"); }
+document.getElementById("musica").onclick = () => sonando ? musicaOff() : musicaOn();
+
+/* ===== Apertura ===== */
+document.getElementById("abrir").onclick = e => {
+  const sobre = document.getElementById("sobre");
+  if (sobre.classList.contains("abriendo")) return;
+  sobre.classList.add("abriendo");
+  const r = e.currentTarget.getBoundingClientRect();
+  rafaga(r.left + r.width/2, r.top + r.height/2, 60);
+  musicaOn();
+  setTimeout(() => { document.getElementById("flash").classList.add("ya"); }, 450);
+  setTimeout(() => {
+    sobre.classList.add("fuera");
+    document.body.classList.add("abierta");
+    secciones[0].classList.add("vista");
+  }, 800);
+};
+
+/* Vista directa de una sección (para capturas): ?captura=0..3 */
+const q = new URLSearchParams(location.search);
+if (q.has("captura")) {
+  document.getElementById("sobre").classList.add("fuera");
+  document.body.classList.add("abierta");
+  secciones.forEach(s => s.classList.add("vista"));
+  main.style.scrollBehavior = "auto";
+  const n = +q.get("captura") || 0;
+  main.scrollTop = secciones[n].offsetTop;
+  puntos.forEach((p,j) => p.classList.toggle("on", j===n));
+}
+</script>
+</body>
+</html>
