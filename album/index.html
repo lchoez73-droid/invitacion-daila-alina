@@ -105,6 +105,18 @@ dialog button:hover{background:#3d4a65}dialog button:disabled{opacity:.35}
 h1{font-size:min(25vw,15vh)}h1 span{padding-inline:.15em}h1 span+span{margin:-.16em 0 0}.tit .btn{margin-top:18px}.tit .fecha{padding:0;margin-top:8px}
 }
 @media(max-width:760px){.dat{grid-template-columns:minmax(0,1fr);gap:30px}.open{aspect-ratio:4/4.4}.fotos{padding-inline:6px}.r{flex-wrap:wrap;gap:6px;margin-bottom:6px}.col{gap:6px}.vid{order:-1;flex-basis:100%!important}.corto{order:0;flex-basis:40%!important}.corto span{left:8px;bottom:8px;padding:8px 12px}#peli::before,#peli::after{display:none}}
+/* Pantalla vertical: la portada degradada queda de fondo en la película y el visor */
+@media(max-aspect-ratio:1/1){
+#peli,#visor{color:var(--tinta);background:linear-gradient(#fffdf81a,#fffdf840 24vw,#fffdf8c7 58vw,#fffdf800 84vw),linear-gradient(transparent 50vw,#fbf6ea 86vw,#f3ead6),url(g/portada.jpg) 50% 0/100% auto no-repeat #f3ead6}
+#peli::before,#peli::after{display:none}
+dialog button,dialog button:hover{background:#fffdf8eb;color:#3a2a08;box-shadow:0 0 0 1px #c9a14f99,0 6px 18px #6b4f1a2e}
+#ct{padding:8px 14px;border-radius:99px;background:#fffdf8d9}
+.strip div{padding:46vw 12px 84px;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.strip img,.strip video,.shot:not(.cub) .fg{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 0 0 1px #c9a14f8c,0 18px 44px #4a381640}
+.shot:not(.cub){display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:46vw 14px 84px}
+.shot:not(.cub) .fg{position:static}.shot:not(.cub) .bg,.shot.ini::after{display:none}
+.shot h2,.shot.ini h2{inset:46vw 0 84px;align-content:center;padding:.2em;font-size:21vw;color:#94702a;text-shadow:none}.shot h2 small{color:var(--tinta);margin-top:14px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition-duration:.01s!important}}
 </style></head><body>
 <div id="sobre"><p>El álbum de un día lleno de luz</p><button id="abrir" aria-label="Abrir el álbum">DA</button><small>Toca el sello para abrir</small></div>
@@ -180,10 +192,10 @@ const L=$('peli'),pant=$('pant');let i=0,tp,run=false,mudo=false,idle;
 const src=e=>`g/${e.n}.jpg`,peq=e=>e.n=='portada'?'g/portada.jpg':`p/${e.n}.jpg`;
 const plano=async n=>{clearTimeout(tp);if(n>=E.length)return L.close();i=Math.max(0,n);const e=E[i],yo=i,s=document.createElement('div');s.className='shot';
 const r=innerWidth/innerHeight,cub=e.a&&Math.max(r/e.a,e.a/r)<1.42;if(cub)s.classList.add('cub');if(e.n=='portada')s.classList.add('ini');
-s.style.cssText=i%2?'--a:1;--b:1.07':'--a:1.07;--b:1';
+s.style.cssText=r<=1&&!cub?'--a:.97;--b:1':i%2?'--a:1;--b:1.07':'--a:1.07;--b:1';
 s.innerHTML=(cub?'':`<img class="bg" src="${peq(e)}" alt="">`)+(e.t?`<h2>${e.t}${e.s?`<small>${e.s}</small>`:''}</h2>`:vid(e.n)?`<video class="fg" src="g/${e.n}.mp4" poster="${peq(e)}" muted playsinline></video>`:`<img class="fg" src="${src(e)}" alt="">`);
 const m=s.querySelector('.fg');const cl=m&&m.play?m:0;if(m&&!cl)await Promise.race([m.decode().catch(()=>{}),new Promise(z=>setTimeout(z,6000))]);
-if(yo!=i||!L.open)return;const old=[...pant.children];pant.append(s);s.offsetWidth;s.classList.add('on');setTimeout(()=>old.forEach(o=>o.remove()),1400);
+if(yo!=i||!L.open)return;const old=[...pant.children];pant.append(s);s.offsetWidth;s.classList.add('on');if(r<=1)old.forEach(o=>o.classList.remove('on'));setTimeout(()=>old.forEach(o=>o.remove()),1400);
 $('prog').style.transform=`scaleX(${(i+1)/E.length})`;if(E[i+1]&&!vid(E[i+1].n))new Image().src=src(E[i+1]);
 if(cl){cl.onended=()=>{if(run&&yo==i)plano(i+1)};cl.onerror=()=>{if(run&&yo==i)plano(i+1)};if(run)cl.play().catch(()=>{tp=setTimeout(()=>run&&plano(i+1),4600)});return}
 if(run)tp=setTimeout(()=>plano(i+1),e.t?3200:4600)};
